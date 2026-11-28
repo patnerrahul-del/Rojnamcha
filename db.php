@@ -442,14 +442,16 @@ class Database {
                     self::$instance = new AppPDO($dsn, DB_USER, DB_PASS, [
                         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                        PDO::ATTR_EMULATE_PREPARES => true
+                        PDO::ATTR_EMULATE_PREPARES => true,
+                        PDO::ATTR_TIMEOUT => 4
                     ]);
                 } else {
                     $dsn = 'mysql:host=' . DB_HOST . ';port=' . DB_PORT . ';dbname=' . DB_NAME . ';charset=utf8mb4';
                     self::$instance = new AppPDO($dsn, DB_USER, DB_PASS, [
                         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                        PDO::ATTR_EMULATE_PREPARES => false
+                        PDO::ATTR_EMULATE_PREPARES => false,
+                        PDO::ATTR_TIMEOUT => 4
                     ]);
                     try {
                         self::$instance->exec("SET GLOBAL max_allowed_packet = 67108864");

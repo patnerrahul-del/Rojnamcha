@@ -15,6 +15,9 @@ header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
 ob_clean(); // Clear buffer before sending headers
 header('Content-Type: application/json; charset=utf-8');
+if (php_sapi_name() === 'cli-server') {
+    header('Connection: close');
+}
 
 // Handle preflight OPTIONS request
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'OPTIONS') {

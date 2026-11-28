@@ -80,7 +80,9 @@ if (!defined('DB_DRIVER') && (get_env_var('DB_DRIVER') || get_env_var('DB_HOST')
         $driver = 'pgsql';
     }
     define('DB_DRIVER', $driver);
-    define('DB_HOST', get_env_var('DB_HOST') ?: '127.0.0.1');
+    $rawHost = get_env_var('DB_HOST') ?: '127.0.0.1';
+    if ($rawHost === 'localhost') $rawHost = '127.0.0.1';
+    define('DB_HOST', $rawHost);
     define('DB_PORT', (string)(get_env_var('DB_PORT') ?: ($driver === 'pgsql' ? '5432' : '3306')));
     define('DB_NAME', get_env_var('DB_NAME') ?: ($driver === 'pgsql' ? 'postgres' : 'shiv_shakti_erp'));
     define('DB_USER', get_env_var('DB_USER') ?: 'postgres');
@@ -98,7 +100,9 @@ if (!defined('DB_DRIVER') && file_exists($customConfigFile)) {
             $driver = 'pgsql';
         }
         define('DB_DRIVER', $driver);
-        define('DB_HOST', $customConfig['DB_HOST'] ?? '127.0.0.1');
+        $rawHost = $customConfig['DB_HOST'] ?? '127.0.0.1';
+        if ($rawHost === 'localhost') $rawHost = '127.0.0.1';
+        define('DB_HOST', $rawHost);
         define('DB_PORT', (string)($customConfig['DB_PORT'] ?? ($driver === 'pgsql' ? '5432' : '3306')));
         define('DB_NAME', $customConfig['DB_NAME'] ?? '');
         define('DB_USER', $customConfig['DB_USER'] ?? '');

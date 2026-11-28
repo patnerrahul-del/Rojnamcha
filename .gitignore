@@ -21,6 +21,7 @@ desktop.ini
 
 # Windows batch helpers
 *.bat
+!start-server.bat
 
 # Scratch / temp
 scratch/
