@@ -42,6 +42,15 @@ class Auth {
         $userMobile = $user['Mobile'] ?? ($user['mobile'] ?? '');
         $userForcePwd = (int)($user['ForcePasswordChange'] ?? ($user['forcepasswordchange'] ?? 0));
 
+        // Self-heal primary admin account if inactive or locked
+        if (strtolower($usernameVal) === 'admin' && ($userStatus !== 'ACTIVE' || (!empty($userLockUntil) && $userLockUntil > date('Y-m-d H:i:s')))) {
+            $userStatus = 'ACTIVE';
+            $userLockUntil = null;
+            try {
+                $db->prepare("UPDATE users SET Status = 'ACTIVE', FailedAttempts = 0, LockUntil = NULL WHERE UserID = ?")->execute([$userId]);
+            } catch (Throwable $e) {}
+        }
+
         // Check if account is pending admin approval after password reset
         if ($userStatus === 'PENDING_APPROVAL') {
             return [
