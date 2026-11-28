@@ -38,12 +38,27 @@ function initTheme() {
 }
 
 async function loadCompanyBranding() {
+  // Instant render from localStorage cache (Zero waiting, prevents UI freezing)
+  try {
+    const cached = localStorage.getItem('ss_cached_company_meta');
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      companyData = parsed;
+      window.companyData = companyData;
+      printEngine.setCompany(companyData);
+      companyRenderer(companyData);
+    }
+  } catch (e) {}
+
   const res = await api('getMeta', {}, { loader: false, silentError: true });
   if (res.ok && res.data && res.data.company) {
     companyData = res.data.company;
     window.companyData = companyData;
     printEngine.setCompany(companyData);
     companyRenderer(companyData);
+    try {
+      localStorage.setItem('ss_cached_company_meta', JSON.stringify(companyData));
+    } catch (e) {}
   }
 }
 
