@@ -162,6 +162,21 @@ export const cashbookModule = {
                 <span id="denom-10-total" class="num-font" style="width:100px; text-align:right;">₹0.00</span>
               </div>
               <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:13px; font-weight:600; width:70px;">₹5 ×</span>
+                <input type="number" id="denom-5" class="form-control text-center denom-input num-font" value="0" min="0" style="width:90px; height:34px;">
+                <span id="denom-5-total" class="num-font" style="width:100px; text-align:right;">₹0.00</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:13px; font-weight:600; width:70px;">₹2 ×</span>
+                <input type="number" id="denom-2" class="form-control text-center denom-input num-font" value="0" min="0" style="width:90px; height:34px;">
+                <span id="denom-2-total" class="num-font" style="width:100px; text-align:right;">₹0.00</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:13px; font-weight:600; width:70px;">₹1 ×</span>
+                <input type="number" id="denom-1" class="form-control text-center denom-input num-font" value="0" min="0" style="width:90px; height:34px;">
+                <span id="denom-1-total" class="num-font" style="width:100px; text-align:right;">₹0.00</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
                 <span style="font-size:13px; font-weight:600; width:70px;">Coins</span>
                 <input type="number" id="denom-coins" class="form-control text-center denom-input num-font" value="0" min="0" step="any" style="width:90px; height:34px;">
                 <span id="denom-coins-total" class="num-font" style="width:100px; text-align:right;">₹0.00</span>
@@ -207,9 +222,9 @@ export const cashbookModule = {
     });
 
     // Live denomination calculations
-    const denomInputs = ['denom-500', 'denom-200', 'denom-100', 'denom-50', 'denom-20', 'denom-10', 'denom-coins'];
+    const denomInputs = ['denom-500', 'denom-200', 'denom-100', 'denom-50', 'denom-20', 'denom-10', 'denom-5', 'denom-2', 'denom-1', 'denom-coins'];
     denomInputs.forEach(id => {
-      document.getElementById(id).addEventListener('input', () => this.calculateDenominations());
+      document.getElementById(id)?.addEventListener('input', () => this.calculateDenominations());
     });
 
     const inflowOutflowInputs = ['cb-opening', 'cb-other-inflow', 'cb-expenses', 'cb-refunds', 'cb-bank-dep'];
@@ -326,6 +341,9 @@ export const cashbookModule = {
     document.getElementById('denom-50').value = currentCashbook.Denomination50 || 0;
     document.getElementById('denom-20').value = currentCashbook.Denomination20 || 0;
     document.getElementById('denom-10').value = currentCashbook.Denomination10 || 0;
+    if (document.getElementById('denom-5')) document.getElementById('denom-5').value = currentCashbook.Denomination5 || 0;
+    if (document.getElementById('denom-2')) document.getElementById('denom-2').value = currentCashbook.Denomination2 || 0;
+    if (document.getElementById('denom-1')) document.getElementById('denom-1').value = currentCashbook.Denomination1 || 0;
     document.getElementById('denom-coins').value = currentCashbook.DenominationCoins || 0;
 
     document.getElementById('cb-variance-reason').value = currentCashbook.VarianceReason || '';
@@ -339,8 +357,11 @@ export const cashbookModule = {
     const d100 = parseInt(document.getElementById('denom-100').value) || 0;
     const d50 = parseInt(document.getElementById('denom-50').value) || 0;
     const d20 = parseInt(document.getElementById('denom-20').value) || 0;
-    const d10 = parseInt(document.getElementById('denom-10').value) || 0;
-    const dCoins = parseFloat(document.getElementById('denom-coins').value) || 0;
+    const d10 = parseInt(document.getElementById('denom-10')?.value) || 0;
+    const d5 = parseInt(document.getElementById('denom-5')?.value) || 0;
+    const d2 = parseInt(document.getElementById('denom-2')?.value) || 0;
+    const d1 = parseInt(document.getElementById('denom-1')?.value) || 0;
+    const dCoins = parseFloat(document.getElementById('denom-coins')?.value) || 0;
 
     document.getElementById('denom-500-total').textContent = utils.formatCurrency(d500 * 500);
     document.getElementById('denom-200-total').textContent = utils.formatCurrency(d200 * 200);
@@ -348,9 +369,12 @@ export const cashbookModule = {
     document.getElementById('denom-50-total').textContent = utils.formatCurrency(d50 * 50);
     document.getElementById('denom-20-total').textContent = utils.formatCurrency(d20 * 20);
     document.getElementById('denom-10-total').textContent = utils.formatCurrency(d10 * 10);
+    if (document.getElementById('denom-5-total')) document.getElementById('denom-5-total').textContent = utils.formatCurrency(d5 * 5);
+    if (document.getElementById('denom-2-total')) document.getElementById('denom-2-total').textContent = utils.formatCurrency(d2 * 2);
+    if (document.getElementById('denom-1-total')) document.getElementById('denom-1-total').textContent = utils.formatCurrency(d1 * 1);
     document.getElementById('denom-coins-total').textContent = utils.formatCurrency(dCoins);
 
-    const physicalGrandTotal = (d500 * 500) + (d200 * 200) + (d100 * 100) + (d50 * 50) + (d20 * 20) + (d10 * 10) + dCoins;
+    const physicalGrandTotal = (d500 * 500) + (d200 * 200) + (d100 * 100) + (d50 * 50) + (d20 * 20) + (d10 * 10) + (d5 * 5) + (d2 * 2) + (d1 * 1) + dCoins;
     document.getElementById('denom-grand-total').textContent = utils.formatCurrency(physicalGrandTotal);
 
     // Calculate Inflows & Outflows
@@ -420,6 +444,9 @@ export const cashbookModule = {
       Denomination50: parseInt(document.getElementById('denom-50').value) || 0,
       Denomination20: parseInt(document.getElementById('denom-20').value) || 0,
       Denomination10: parseInt(document.getElementById('denom-10').value) || 0,
+      Denomination5: parseInt(document.getElementById('denom-5')?.value) || 0,
+      Denomination2: parseInt(document.getElementById('denom-2')?.value) || 0,
+      Denomination1: parseInt(document.getElementById('denom-1')?.value) || 0,
       DenominationCoins: parseFloat(document.getElementById('denom-coins').value) || 0,
       VarianceReason: reason
     };

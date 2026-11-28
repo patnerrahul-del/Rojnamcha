@@ -118,10 +118,13 @@ class CashController {
                 $d50 = (int)($payload['Denomination50'] ?? 0);
                 $d20 = (int)($payload['Denomination20'] ?? 0);
                 $d10 = (int)($payload['Denomination10'] ?? 0);
+                $d5 = (int)($payload['Denomination5'] ?? 0);
+                $d2 = (int)($payload['Denomination2'] ?? 0);
+                $d1 = (int)($payload['Denomination1'] ?? 0);
                 $dCoins = (float)($payload['DenominationCoins'] ?? 0);
 
                 // Compute Physical Cash from Denominations
-                $physicalCash = ($d500 * 500) + ($d200 * 200) + ($d100 * 100) + ($d50 * 50) + ($d20 * 20) + ($d10 * 10) + $dCoins;
+                $physicalCash = ($d500 * 500) + ($d200 * 200) + ($d100 * 100) + ($d50 * 50) + ($d20 * 20) + ($d10 * 10) + ($d5 * 5) + ($d2 * 2) + ($d1 * 1) + $dCoins;
 
                 $totalInflow = $counter + $hawker + $dues + $otherInflow;
                 $totalOutflow = $expenses + $refunds + $bankDep;

@@ -252,11 +252,112 @@ export const billingModule = {
               <!-- Payment Inputs -->
               <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px;">
                 <div class="form-group">
-                  <label class="form-label" style="display:flex; justify-content:space-between;">
+                  <label class="form-label" style="display:flex; justify-content:space-between; align-items:center;">
                     <span><i class="fa-solid fa-money-bill-1-wave" style="color:var(--color-success);"></i> Cash Tender</span>
-                    <a href="#" id="pos-auto-cash-btn" style="font-size:11px; color:var(--primary);">Fill All</a>
+                    <div style="display:flex; gap:10px; align-items:center;">
+                      <a href="#" id="pos-calc-drawer-btn" style="font-size:11px; color:#059669; font-weight:700; text-decoration:none;"><i class="fa-solid fa-calculator"></i> Cash Drawer Recon</a>
+                      <a href="#" id="pos-auto-cash-btn" style="font-size:11px; color:var(--primary);">Fill All</a>
+                    </div>
                   </label>
                   <input type="number" id="pos-pay-cash" class="form-control num-font" value="0" min="0" step="any">
+
+                  <!-- CASH DRAWER RECONCILIATION -->
+                  <div id="pos-cash-drawer-box" style="display:none; margin-top:8px; padding:12px; background:#f0fdf4; border:1px solid #86efac; border-radius:var(--radius-md); box-shadow:0 3px 10px rgba(0,0,0,0.06); font-size:12px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; padding-bottom:6px; border-bottom:1.5px solid #bbf7d0;">
+                      <div style="font-weight:800; font-size:12px; color:#166534; text-transform:uppercase; letter-spacing:0.5px; display:flex; align-items:center; gap:6px;">
+                        <i class="fa-solid fa-cash-register"></i> CASH DRAWER RECONCILIATION
+                      </div>
+                      <div style="display:flex; gap:6px; align-items:center;">
+                        <button type="button" id="pos-drawer-reset-btn" class="btn btn-outline btn-xs" style="font-size:10.5px; padding:2px 8px; height:22px; color:#4b5563; border-color:#d1d5db; background:#fff;" title="Reset all counts to 0">Reset</button>
+                        <button type="button" id="pos-drawer-close-btn" style="background:none; border:none; color:#6b7280; font-size:18px; cursor:pointer; line-height:1; padding:0 4px;" title="Close Drawer">&times;</button>
+                      </div>
+                    </div>
+
+                    <div style="max-height:290px; overflow-y:auto; border-radius:6px; border:1px solid #bbf7d0; background:#ffffff;">
+                      <table class="table table-sm" style="margin:0; font-size:12px; width:100%; border-collapse:collapse;">
+                        <thead>
+                          <tr style="background:#dcfce7; color:#14532d; font-size:11px; text-transform:uppercase; font-weight:700; border-bottom:1px solid #bbf7d0;">
+                            <th style="padding:6px 10px; text-align:left;">Denomination</th>
+                            <th style="padding:6px 10px; text-align:center; width:95px;">Count</th>
+                            <th style="padding:6px 10px; text-align:right;">Total Amount</th>
+                          </tr>
+                        </thead>
+                        <tbody id="pos-drawer-tbody">
+                          <tr>
+                            <td style="padding:5px 10px; font-weight:700; color:#1e293b;">₹500</td>
+                            <td style="padding:4px 6px; text-align:center;"><input type="number" class="form-control pos-drawer-count num-font" data-denom="500" value="0" min="0" style="height:26px; font-size:12px; text-align:center; padding:1px 4px;"></td>
+                            <td class="pos-drawer-row-total num-font text-right" data-denom="500" style="padding:5px 10px; font-weight:700; color:#0f172a;">₹0.00</td>
+                          </tr>
+                          <tr>
+                            <td style="padding:5px 10px; font-weight:700; color:#1e293b;">₹200</td>
+                            <td style="padding:4px 6px; text-align:center;"><input type="number" class="form-control pos-drawer-count num-font" data-denom="200" value="0" min="0" style="height:26px; font-size:12px; text-align:center; padding:1px 4px;"></td>
+                            <td class="pos-drawer-row-total num-font text-right" data-denom="200" style="padding:5px 10px; font-weight:700; color:#0f172a;">₹0.00</td>
+                          </tr>
+                          <tr>
+                            <td style="padding:5px 10px; font-weight:700; color:#1e293b;">₹100</td>
+                            <td style="padding:4px 6px; text-align:center;"><input type="number" class="form-control pos-drawer-count num-font" data-denom="100" value="0" min="0" style="height:26px; font-size:12px; text-align:center; padding:1px 4px;"></td>
+                            <td class="pos-drawer-row-total num-font text-right" data-denom="100" style="padding:5px 10px; font-weight:700; color:#0f172a;">₹0.00</td>
+                          </tr>
+                          <tr>
+                            <td style="padding:5px 10px; font-weight:700; color:#1e293b;">₹50</td>
+                            <td style="padding:4px 6px; text-align:center;"><input type="number" class="form-control pos-drawer-count num-font" data-denom="50" value="0" min="0" style="height:26px; font-size:12px; text-align:center; padding:1px 4px;"></td>
+                            <td class="pos-drawer-row-total num-font text-right" data-denom="50" style="padding:5px 10px; font-weight:700; color:#0f172a;">₹0.00</td>
+                          </tr>
+                          <tr>
+                            <td style="padding:5px 10px; font-weight:700; color:#1e293b;">₹20</td>
+                            <td style="padding:4px 6px; text-align:center;"><input type="number" class="form-control pos-drawer-count num-font" data-denom="20" value="0" min="0" style="height:26px; font-size:12px; text-align:center; padding:1px 4px;"></td>
+                            <td class="pos-drawer-row-total num-font text-right" data-denom="20" style="padding:5px 10px; font-weight:700; color:#0f172a;">₹0.00</td>
+                          </tr>
+                          <tr>
+                            <td style="padding:5px 10px; font-weight:700; color:#1e293b;">₹10</td>
+                            <td style="padding:4px 6px; text-align:center;"><input type="number" class="form-control pos-drawer-count num-font" data-denom="10" value="0" min="0" style="height:26px; font-size:12px; text-align:center; padding:1px 4px;"></td>
+                            <td class="pos-drawer-row-total num-font text-right" data-denom="10" style="padding:5px 10px; font-weight:700; color:#0f172a;">₹0.00</td>
+                          </tr>
+                          <tr>
+                            <td style="padding:5px 10px; font-weight:700; color:#1e293b;">₹5</td>
+                            <td style="padding:4px 6px; text-align:center;"><input type="number" class="form-control pos-drawer-count num-font" data-denom="5" value="0" min="0" style="height:26px; font-size:12px; text-align:center; padding:1px 4px;"></td>
+                            <td class="pos-drawer-row-total num-font text-right" data-denom="5" style="padding:5px 10px; font-weight:700; color:#0f172a;">₹0.00</td>
+                          </tr>
+                          <tr>
+                            <td style="padding:5px 10px; font-weight:700; color:#1e293b;">₹2</td>
+                            <td style="padding:4px 6px; text-align:center;"><input type="number" class="form-control pos-drawer-count num-font" data-denom="2" value="0" min="0" style="height:26px; font-size:12px; text-align:center; padding:1px 4px;"></td>
+                            <td class="pos-drawer-row-total num-font text-right" data-denom="2" style="padding:5px 10px; font-weight:700; color:#0f172a;">₹0.00</td>
+                          </tr>
+                          <tr>
+                            <td style="padding:5px 10px; font-weight:700; color:#1e293b;">₹1</td>
+                            <td style="padding:4px 6px; text-align:center;"><input type="number" class="form-control pos-drawer-count num-font" data-denom="1" value="0" min="0" style="height:26px; font-size:12px; text-align:center; padding:1px 4px;"></td>
+                            <td class="pos-drawer-row-total num-font text-right" data-denom="1" style="padding:5px 10px; font-weight:700; color:#0f172a;">₹0.00</td>
+                          </tr>
+                          <tr>
+                            <td style="padding:5px 10px; font-weight:700; color:#1e293b;">Coins</td>
+                            <td style="padding:4px 6px; text-align:center;"><input type="number" class="form-control pos-drawer-count num-font" data-denom="coins" value="0" min="0" step="any" style="height:26px; font-size:12px; text-align:center; padding:1px 4px;"></td>
+                            <td class="pos-drawer-row-total num-font text-right" data-denom="coins" style="padding:5px 10px; font-weight:700; color:#0f172a;">₹0.00</td>
+                          </tr>
+                        </tbody>
+                        <tfoot>
+                          <tr style="background:#f0fdf4; border-top:2px solid #86efac; font-weight:800;">
+                            <td colspan="2" style="padding:7px 10px; color:#14532d; font-size:12px; text-transform:uppercase;">TOTAL CASH COUNTED</td>
+                            <td id="pos-drawer-total-counted" class="num-font text-right" style="padding:7px 10px; font-size:14px; color:#047857; font-weight:900;">₹0.00</td>
+                          </tr>
+                        </tfoot>
+                      </table>
+                    </div>
+
+                    <div style="margin-top:8px; display:flex; flex-direction:column; gap:6px;">
+                      <div id="pos-drawer-change-box" style="display:none; justify-content:space-between; align-items:center; padding:6px 10px; background:#e0f2fe; border:1px solid #bae6fd; border-radius:4px; font-size:11.5px;">
+                        <span style="font-weight:700; color:#0369a1;"><i class="fa-solid fa-hand-holding-dollar"></i> Return Change to Customer:</span>
+                        <strong id="pos-drawer-change-val" class="num-font" style="color:#0284c7; font-size:13px;">₹0.00</strong>
+                      </div>
+                      <div style="display:flex; gap:6px;">
+                        <button type="button" id="pos-drawer-apply-btn" class="btn btn-success btn-sm" style="flex:1; height:32px; font-size:12px; font-weight:700; background:#059669; border-color:#059669; color:#fff;" title="Apply total cash counted to Cash Tender">
+                          <i class="fa-solid fa-check"></i> Apply to Cash Tender (<span id="pos-drawer-apply-lbl">₹0.00</span>)
+                        </button>
+                        <button type="button" id="pos-drawer-apply-net-btn" class="btn btn-outline btn-sm" style="height:32px; font-size:11.5px; font-weight:600; color:#047857; border-color:#86efac; background:#fff;" title="Apply exact net bill balance to Cash Tender">
+                          Apply Exact Bill
+                        </button>
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
                 <div class="form-group">
@@ -918,6 +1019,80 @@ export const billingModule = {
       this.autoFillPayment('pos-pay-upi');
     });
 
+    // Cash Drawer Reconciliation Toggle & Events
+    const drawerBtn = document.getElementById('pos-calc-drawer-btn');
+    const drawerBox = document.getElementById('pos-cash-drawer-box');
+    const drawerCloseBtn = document.getElementById('pos-drawer-close-btn');
+    const drawerResetBtn = document.getElementById('pos-drawer-reset-btn');
+    const drawerApplyBtn = document.getElementById('pos-drawer-apply-btn');
+    const drawerApplyNetBtn = document.getElementById('pos-drawer-apply-net-btn');
+
+    if (drawerBtn && drawerBox) {
+      drawerBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const isHidden = drawerBox.style.display === 'none';
+        drawerBox.style.display = isHidden ? 'block' : 'none';
+        drawerBtn.innerHTML = isHidden 
+          ? '<i class="fa-solid fa-chevron-up"></i> Hide Drawer' 
+          : '<i class="fa-solid fa-calculator"></i> Cash Drawer Recon';
+        if (isHidden) {
+          this.calcCashDrawerTotal();
+        }
+      });
+    }
+
+    if (drawerCloseBtn && drawerBox) {
+      drawerCloseBtn.addEventListener('click', () => {
+        drawerBox.style.display = 'none';
+        if (drawerBtn) drawerBtn.innerHTML = '<i class="fa-solid fa-calculator"></i> Cash Drawer Recon';
+      });
+    }
+
+    // Denomination inputs live calculation
+    document.querySelectorAll('.pos-drawer-count').forEach(inp => {
+      inp.addEventListener('input', () => this.calcCashDrawerTotal());
+      inp.addEventListener('focus', (e) => {
+        if (e.target.value === '0') e.target.value = '';
+      });
+      inp.addEventListener('blur', (e) => {
+        if (e.target.value === '') e.target.value = '0';
+      });
+    });
+
+    if (drawerResetBtn) {
+      drawerResetBtn.addEventListener('click', () => {
+        document.querySelectorAll('.pos-drawer-count').forEach(inp => {
+          inp.value = '0';
+        });
+        this.calcCashDrawerTotal();
+      });
+    }
+
+    if (drawerApplyBtn) {
+      drawerApplyBtn.addEventListener('click', () => {
+        const totalCounted = this.calcCashDrawerTotal();
+        const cashInp = document.getElementById('pos-pay-cash');
+        if (cashInp) {
+          cashInp.value = totalCounted.toFixed(2);
+          this.updateTotalsAndGuard();
+          ui.info('Applied ' + utils.formatCurrency(totalCounted) + ' to Cash Tender.');
+        }
+      });
+    }
+
+    if (drawerApplyNetBtn) {
+      drawerApplyNetBtn.addEventListener('click', () => {
+        const { netBillPaise } = this.updateTotalsAndGuard();
+        const cashInp = document.getElementById('pos-pay-cash');
+        if (cashInp) {
+          cashInp.value = (netBillPaise / 100).toFixed(2);
+          this.updateTotalsAndGuard();
+          this.calcCashDrawerTotal();
+          ui.info('Applied exact bill ' + utils.formatCurrency(netBillPaise / 100) + ' to Cash Tender.');
+        }
+      });
+    }
+
     // Generate Bill
     document.getElementById('pos-generate-bill-btn')?.addEventListener('click', () => this.generateBill());
 
@@ -1347,7 +1522,63 @@ async loadCustomers() {
       }
     }
 
+    // Refresh drawer change preview if drawer box is visible
+    if (document.getElementById('pos-cash-drawer-box')?.style.display !== 'none') {
+      this.calcCashDrawerTotal(true);
+    }
+
     return { netBillPaise, totalSettlementPaise, diffPaise };
+  },
+
+  calcCashDrawerTotal(updateChangeBox = true) {
+    let grandTotal = 0;
+    const denoms = [
+      { key: '500', mult: 500 },
+      { key: '200', mult: 200 },
+      { key: '100', mult: 100 },
+      { key: '50',  mult: 50 },
+      { key: '20',  mult: 20 },
+      { key: '10',  mult: 10 },
+      { key: '5',   mult: 5 },
+      { key: '2',   mult: 2 },
+      { key: '1',   mult: 1 },
+      { key: 'coins', mult: 1 }
+    ];
+
+    denoms.forEach(({ key, mult }) => {
+      const inp = document.querySelector(`.pos-drawer-count[data-denom="${key}"]`);
+      const val = inp ? (parseFloat(inp.value) || 0) : 0;
+      const rowTotal = val * mult;
+      grandTotal += rowTotal;
+
+      const cell = document.querySelector(`.pos-drawer-row-total[data-denom="${key}"]`);
+      if (cell) {
+        cell.textContent = utils.formatCurrency(rowTotal);
+      }
+    });
+
+    const totalEl = document.getElementById('pos-drawer-total-counted');
+    const applyLbl = document.getElementById('pos-drawer-apply-lbl');
+    if (totalEl) totalEl.textContent = utils.formatCurrency(grandTotal);
+    if (applyLbl) applyLbl.textContent = utils.formatCurrency(grandTotal);
+
+    if (updateChangeBox) {
+      const netEl = document.getElementById('pos-summary-net');
+      const netBill = netEl ? (parseFloat(netEl.textContent.replace(/[^0-9.-]+/g, '')) || 0) : 0;
+      const changeBox = document.getElementById('pos-drawer-change-box');
+      const changeVal = document.getElementById('pos-drawer-change-val');
+
+      if (changeBox && changeVal) {
+        if (grandTotal > netBill && netBill > 0) {
+          changeBox.style.display = 'flex';
+          changeVal.textContent = utils.formatCurrency(grandTotal - netBill);
+        } else {
+          changeBox.style.display = 'none';
+        }
+      }
+    }
+
+    return grandTotal;
   },
 
   autoFillPayment(targetFieldId) {
@@ -1431,6 +1662,8 @@ async loadCustomers() {
         ['pos-discount', 'pos-pay-cash', 'pos-pay-upi', 'pos-pay-hppay', 'pos-pay-dues', 'pos-pay-bank'].forEach(id => {
           document.getElementById(id).value = '0';
         });
+        document.querySelectorAll('.pos-drawer-count').forEach(inp => { inp.value = '0'; });
+        this.calcCashDrawerTotal();
         custSelect.value = '';
         if (document.getElementById('pos-sv-name')) document.getElementById('pos-sv-name').value = '';
         if (document.getElementById('pos-sv-mobile')) document.getElementById('pos-sv-mobile').value = '';
@@ -1497,6 +1730,8 @@ async loadCustomers() {
       ['pos-discount', 'pos-pay-cash', 'pos-pay-upi', 'pos-pay-hppay', 'pos-pay-dues', 'pos-pay-bank'].forEach(id => {
         document.getElementById(id).value = '0';
       });
+      document.querySelectorAll('.pos-drawer-count').forEach(inp => { inp.value = '0'; });
+      this.calcCashDrawerTotal();
       custSelect.value = '';
       if (document.getElementById('pos-hawker-select')) document.getElementById('pos-hawker-select').value = '';
       if (document.getElementById('pos-hppay-calc-box')) document.getElementById('pos-hppay-calc-box').style.display = 'none';
